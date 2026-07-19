@@ -90,8 +90,8 @@ O agente serve um widget de chat embutível. No seu site (ex.: hospedado no
 
 ```html
 <script
-  src="https://SEU-BACKEND.awsapprunner.com/embed.js"
-  data-agent-url="https://SEU-BACKEND.awsapprunner.com"></script>
+  src="https://SEU-BACKEND.us-east-1.elasticbeanstalk.com/embed.js"
+  data-agent-url="https://SEU-BACKEND.us-east-1.elasticbeanstalk.com"></script>
 ```
 
 Isso injeta um balão de chat flutuante. Exemplos:
