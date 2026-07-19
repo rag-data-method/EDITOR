@@ -2,8 +2,8 @@
 # Deploy por linha de comando, sem mexer em painel:
 #
 #   cd cloudflare
-#   npx wrangler pages deploy public --project-name=meu-assistente
+#   npx wrangler pages deploy public --project-name=codeagente
 #
-name = "meu-assistente"
+name = "codeagente"
 pages_build_output_dir = "public"
 compatibility_date = "2024-11-01"
