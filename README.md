@@ -101,10 +101,17 @@ Isso injeta um balão de chat flutuante. Exemplos:
 > O backend libera CORS via `ALLOWED_ORIGINS` (padrão `*`; em produção,
 > coloque só o domínio do seu site).
 
-## Deploy 100% por linha de comando
+## Deploy pelo GitHub (recomendado)
 
-Prefere CLI e não gosta de painel? Siga [`DEPLOY-CLI.md`](DEPLOY-CLI.md):
-site no Cloudflare via `wrangler` e backend na AWS via `aws` CLI.
+Não quer instalar nada na sua máquina? O **GitHub Actions** builda e publica
+tudo na nuvem: backend na AWS (App Runner) e site no Cloudflare Pages.
+Basta cadastrar os secrets e rodar os workflows. Veja
+[`DEPLOY-GITHUB.md`](DEPLOY-GITHUB.md).
+
+## Deploy 100% por linha de comando (alternativa)
+
+Prefere CLI? Siga [`DEPLOY-CLI.md`](DEPLOY-CLI.md):
+site no Cloudflare via `wrangler` e backend na AWS via `eb` CLI.
 
 ## Como registrar seus modelos
 

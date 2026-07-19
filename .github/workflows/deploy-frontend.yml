@@ -1,0 +1,32 @@
+name: Deploy site (Cloudflare Pages)
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - "cloudflare/**"
+      - ".github/workflows/deploy-frontend.yml"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Injetar a URL do backend no site
+        run: |
+          if [ -n "${{ vars.BACKEND_URL }}" ]; then
+            sed -i "s|__BACKEND_URL__|${{ vars.BACKEND_URL }}|g" cloudflare/public/index.html
+            echo "Backend apontado para: ${{ vars.BACKEND_URL }}"
+          else
+            echo "AVISO: variável BACKEND_URL não definida — o chat não vai conectar até você defini-la."
+          fi
+
+      - name: Publicar no Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy cloudflare/public --project-name=codeagente
