@@ -1,0 +1,22 @@
+# Configuração do AWS App Runner (deploy direto do código-fonte).
+# Com este arquivo, o App Runner builda e roda sozinho a partir do GitHub —
+# NÃO precisa de Docker nem ECR neste caminho.
+version: 1.0
+runtime: python3
+build:
+  commands:
+    build:
+      - pip install -r requirements.txt
+run:
+  runtime-version: 3.11.9
+  # App Runner escuta na porta 8080 por padrão.
+  command: uvicorn src.server.app:app --host 0.0.0.0 --port 8080
+  network:
+    port: 8080
+  env:
+    - name: DEFAULT_MODEL
+      value: luna
+    - name: AWS_REGION
+      value: us-east-1
+    # As CHAVES (OpenAI, Grok, etc.) NÃO vão aqui em texto puro.
+    # Configure-as como variáveis de ambiente/secrets no painel do App Runner.

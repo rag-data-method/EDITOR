@@ -1,0 +1,14 @@
+# Sobe o agente localmente via Docker (versão "no meu PC" com container).
+#   docker compose up --build
+# Depois abra http://localhost:8000
+services:
+  agente:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      # Persiste os apps gerados na sua máquina.
+      - ./generated:/app/generated
+    restart: unless-stopped

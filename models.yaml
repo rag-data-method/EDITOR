@@ -1,0 +1,70 @@
+# =====================================================================
+# Registro de Modelos (o "cérebro" do roteador)
+# ---------------------------------------------------------------------
+# Cada entrada é um APELIDO que você usa no resto do sistema.
+# "provider" diz de onde o modelo vem; "model" é o id real no provedor.
+#
+# Providers suportados:
+#   - bedrock       -> Amazon Bedrock (via boto3)
+#   - openai        -> OpenAI (GPT)
+#   - openai_compat -> qualquer API compatível com OpenAI (Grok, Kimi, GLM)
+#
+# "roles" são etiquetas do que o modelo é bom. O agente usa isso pra
+# escolher automaticamente o melhor modelo por tipo de tarefa.
+#   Roles usados pelas skills: "code", "reasoning", "long", "general"
+# =====================================================================
+
+models:
+  # --- Seus modelos "planeta" ---
+  luna:
+    provider: bedrock
+    model: anthropic.claude-3-5-sonnet-20241022-v2:0
+    roles: [general, long, reasoning]   # "boa de esticar" -> contexto/saída longa
+    description: "Modelo generalista, bom para gerar bastante conteúdo."
+
+  sol:
+    provider: bedrock
+    model: anthropic.claude-3-5-sonnet-20241022-v2:0
+    roles: [code]                       # "só código"
+    description: "Especialista em código."
+
+  terra:
+    provider: bedrock
+    model: anthropic.claude-3-haiku-20240307-v1:0
+    roles: [general]
+    description: "Em avaliação — modelo rápido/barato por enquanto."
+
+  # --- Outros modelos ---
+  gpt64:
+    provider: openai
+    model: gpt-4o
+    roles: [reasoning, general]
+
+  grok:
+    provider: openai_compat
+    model: grok-2-latest
+    api_key_env: GROK_API_KEY
+    base_url_env: GROK_BASE_URL
+    roles: [general, reasoning]
+
+  kimi:
+    provider: openai_compat
+    model: moonshot-v1-128k
+    api_key_env: KIMI_API_KEY
+    base_url_env: KIMI_BASE_URL
+    roles: [long]
+
+  glm5:
+    provider: openai_compat
+    model: glm-4-plus
+    api_key_env: GLM_API_KEY
+    base_url_env: GLM_BASE_URL
+    roles: [general, code]
+
+# Qual modelo usar para cada "role" quando a skill não pedir um específico.
+# Se o preferido falhar/não estiver configurado, o roteador tenta o próximo.
+role_preferences:
+  code:      [sol, glm5, luna]
+  reasoning: [gpt64, luna, grok]
+  long:      [luna, kimi]
+  general:   [luna, grok, terra]
