@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meu site (exemplo) com o Assistente</title>
+</head>
+<body>
+  <h1>Meu site</h1>
+  <p>
+    Este é um exemplo de uma página estática (do tipo que você hospeda no
+    Cloudflare Pages). O assistente aparece como um botão flutuante no canto,
+    e conversa com o backend do agente que roda na AWS.
+  </p>
+
+  <!--
+    ====> ISTO é o que você cola no seu site. <====
+    Troque a URL abaixo pela URL pública do SEU backend na AWS (App Runner).
+  -->
+  <script
+    src="https://SEU-BACKEND.awsapprunner.com/embed.js"
+    data-agent-url="https://SEU-BACKEND.awsapprunner.com">
+  </script>
+</body>
+</html>

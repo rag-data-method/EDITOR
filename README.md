@@ -83,6 +83,29 @@ Com AWS CLI e Docker configurados na sua máquina:
 O script builda a imagem, envia pro **ECR** e mostra como apontar o App Runner
 (ou ECS) para ela.
 
+## Integrar no seu site (widget)
+
+O agente serve um widget de chat embutível. No seu site (ex.: hospedado no
+**Cloudflare Pages**), cole **uma linha**, trocando pela URL do seu backend:
+
+```html
+<script
+  src="https://SEU-BACKEND.awsapprunner.com/embed.js"
+  data-agent-url="https://SEU-BACKEND.awsapprunner.com"></script>
+```
+
+Isso injeta um balão de chat flutuante. Exemplos:
+[`examples/site-com-widget.html`](examples/site-com-widget.html) e
+[`cloudflare/public/index.html`](cloudflare/public/index.html).
+
+> O backend libera CORS via `ALLOWED_ORIGINS` (padrão `*`; em produção,
+> coloque só o domínio do seu site).
+
+## Deploy 100% por linha de comando
+
+Prefere CLI e não gosta de painel? Siga [`DEPLOY-CLI.md`](DEPLOY-CLI.md):
+site no Cloudflare via `wrangler` e backend na AWS via `aws` CLI.
+
 ## Como registrar seus modelos
 
 Edite `models.yaml`. Cada modelo tem um **apelido**, um **provider**

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meu Assistente</title>
+  <style>
+    body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#0f1117;color:#e6e6e6}
+    .wrap{max-width:720px;margin:0 auto;padding:60px 20px}
+    h1{font-size:34px;margin:0 0 12px}
+    p{color:#aeb6c4;line-height:1.6}
+    .tag{color:#6ea8fe;font-weight:600}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Meu Assistente <span class="tag">IA</span></h1>
+    <p>
+      Esta página é hospedada no <strong>Cloudflare Pages</strong> (site estático).
+      O assistente aparece no canto inferior direito e conversa com o backend
+      do agente, que roda na AWS.
+    </p>
+    <p>
+      Clique no balão 💬 para começar. Troque de modo entre <em>Conversar</em>
+      e <em>Gerar app</em>.
+    </p>
+  </div>
+
+  <!--
+    ===================================================================
+    ÚNICA coisa que liga o site ao agente:
+    Troque a URL abaixo pela URL pública do SEU backend na AWS (App Runner).
+    ===================================================================
+  -->
+  <script
+    src="https://SEU-BACKEND.awsapprunner.com/embed.js"
+    data-agent-url="https://SEU-BACKEND.awsapprunner.com">
+  </script>
+</body>
+</html>
